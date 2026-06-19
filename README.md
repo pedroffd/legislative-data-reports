@@ -1,11 +1,11 @@
-# Quorum Coding Challenge — Legislative Data
+# Quorum Coding Challenge: Legislative Data
 
 A small Python program that consumes the four legislative CSVs in `data/` and
 produces two summary reports in `output/`:
 
-- `legislators-support-oppose-count.csv` — one row per legislator with the
+- `legislators-support-oppose-count.csv`: one row per legislator with the
   number of bills they voted yea on and the number they voted nay on.
-- `bills.csv` — one row per bill with the count of supporters, the count of
+- `bills.csv`: one row per bill with the count of supporters, the count of
   opposers, and the name of the primary sponsor (or `Unknown` if the sponsor
   is not present in the legislators file).
 
@@ -53,7 +53,7 @@ input files):
 The sponsor of the Infrastructure bill (id `400100`) is not in
 `legislators.csv`, so it is reported as `Unknown`, matching the spec.
 Yarmuth, who sponsored Build Back Better, did not cast a vote on either
-bill in the dataset, so his counts are `0` and `0` — also expected behaviour.
+bill in the dataset, so his counts are `0` and `0`, which is also expected.
 
 ## Write-up
 
@@ -77,7 +77,7 @@ Tradeoffs:
   few hundred thousand rows that is still under a megabyte, and the
   resulting code is dramatically easier to read and test. For genuinely
   large datasets I would switch the loaders back to generators and stream
-  `vote_results` directly into the counters — the public API of
+  `vote_results` directly into the counters; the public API of
   `build_*_rows` already takes `Iterable`, so the change is local.
 - I kept two separate counter dicts (legislator and bill) inside one pass
   over vote results so neither report has to scan the data twice.
@@ -112,7 +112,7 @@ takes care of the rest.
 
 ### 3. What if the input were a list of legislators or bills instead of CSVs?
 
-The reporting layer already takes plain `Iterable`s of dataclasses — the
+The reporting layer already takes plain `Iterable`s of dataclasses; the
 CSV reader is just one possible source. To support a different input I would:
 
 1. Add a thin adapter (`from_api`, `from_db`, …) next to the existing
@@ -121,7 +121,7 @@ CSV reader is just one possible source. To support a different input I would:
 3. Either write the CSV with `write_csv` or return the row dicts directly
    to whatever caller (HTTP endpoint, JSON response, etc.) needs them.
 
-In other words, no aggregation code changes — the I/O boundary moves and
+In other words, no aggregation code changes. The I/O boundary moves and
 everything inside stays put. If the caller wants to filter to just a
 subset of legislators or bills, they pass that filtered iterable into the
 builder and the report only includes those rows.
@@ -139,7 +139,7 @@ document.
   obvious by inspection.
 - A smoke test loads the real `data/` files and asserts that
   `supporter_count + opposer_count` for each bill equals the number of
-  vote results associated with that bill's vote — an invariant that would
+  vote results associated with that bill's vote. That invariant would
   catch a stray double-count or dropped row.
 - The fallback to `Unknown` for missing sponsors and the
   zero-counts-for-non-voters cases are both covered by tests, and they

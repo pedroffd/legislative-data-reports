@@ -5,8 +5,8 @@ Two reports:
   * bills       -> (supporter, opposer, primary sponsor name) counts
 
 `build_*_rows` returns plain dicts so the writer stays decoupled from the
-aggregation logic — easy to swap the CSV writer for JSON, an HTTP response,
-or a list-driven input later.
+aggregation logic, which makes it easy to swap the CSV writer for JSON, an
+HTTP response, or a list-driven input later.
 """
 
 from __future__ import annotations
